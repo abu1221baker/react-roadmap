@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React Learning Roadmap</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #61dafb;
+            --primary-dark: #21a1c4;
+            --bg-dark: #121212;
+            --bg-card: #1e1e1e;
+            --bg-card-hover: #252525;
+            --text-primary: #f5f5f5;
+            --text-secondary: #b0b0b0;
+            --border-color: #333;
+            --success-color: #4caf50;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-top: 20px;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, var(--primary-color), #a78bfa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+        
+        .progress-container {
+            background-color: var(--bg-card);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+        
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background-color: #333;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--primary-dark));
+            width: 0%;
+            transition: width 0.8s ease;
+        }
+        
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .card {
+            background-color: var(--bg-card);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            background-color: var(--bg-card-hover);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+        }
+        
+        .card.completed {
+            border-left: 5px solid var(--success-color);
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .card-number {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background-color: var(--primary-dark);
+            color: white;
+            border-radius: 50%;
+            font-weight: 600;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        
+        .card-difficulty {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-left: 10px;
+        }
+        
+        .difficulty-beginner {
+            background-color: rgba(76, 175, 80, 0.2);
+            color: var(--success-color);
+        }
+        
+        .difficulty-intermediate {
+            background-color: rgba(255, 152, 0, 0.2);
+            color: #ff9800;
+        }
+        
+        .difficulty-advanced {
+            background-color: rgba(244, 67, 54, 0.2);
+            color: #f44336;
+        }
+        
+        .card-content {
+            margin-bottom: 20px;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        
+        .card-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+        
+        .btn {
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-family: 'Inter', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: #121212;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        .btn-secondary {
+            background-color: #333;
+            color: var(--text-primary);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #444;
+        }
+        
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .checkbox-container label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 1rem;
+            width: 100%;
+        }
+        
+        .custom-checkbox {
+            width: 22px;
+            height: 22px;
+            border: 2px solid var(--text-secondary);
+            border-radius: 4px;
+            margin-right: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+        
+        .checkbox-container input:checked + .custom-checkbox {
+            background-color: var(--success-color);
+            border-color: var(--success-color);
+        }
+        
+        .checkbox-container input:checked + .custom-checkbox::after {
+            content: '✓';
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        
+        .checkbox-container input {
+            display: none;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background-color: var(--bg-card);
+            border-radius: 12px;
+            width: 100%;
+            max-width: 700px;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--border-color);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .modal-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .close-modal:hover {
+            color: var(--text-primary);
+        }
+        
+        .modal-body {
+            margin-bottom: 25px;
+        }
+        
+        .modal-body h3 {
+            margin: 20px 0 10px;
+            color: var(--primary-color);
+        }
+        
+        .modal-body ul {
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .modal-body li {
+            margin-bottom: 8px;
+        }
+        
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 25px 0;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: 20px;
+        }
+        
+        .react-icon {
+            color: var(--primary-color);
+            margin-right: 8px;
+        }
+        
+        @media (max-width: 768px) {
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .card-actions {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fab fa-react react-icon"></i> React Learning Roadmap</h1>
+            <p class="subtitle">Master React.js step by step. Track your progress and access learning resources.</p>
+        </header>
+        
+        <div class="progress-container">
+            <div class="progress-header">
+                <h3>Your Progress</h3>
+                <span id="progress-text">0/12 Completed</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <p>Complete lessons by checking the boxes on each card</p>
+        </div>
+        
+        <div class="cards-container" id="cards-container">
+            <!-- Cards will be generated by JavaScript -->
+        </div>
+        
+        <div class="modal" id="lesson-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title" id="modal-title">Lesson Title</h2>
+                    <button class="close-modal" id="close-modal">&times;</button>
+                </div>
+                <div class="modal-body" id="modal-body">
+                    <!-- Lesson content will be added here -->
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" id="close-modal-btn">Close</button>
+                    <button class="btn btn-primary" id="youtube-link">
+                        <i class="fab fa-youtube"></i> Watch Video
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>React Learning Roadmap &copy; 2023 | Created with <i class="fas fa-heart" style="color:#e74c3c;"></i> for developers</p>
+            <p style="margin-top: 5px;">Check all lessons and track your progress as you learn React.js</p>
+        </div>
+    </div>
+
+    <script>
+        // React roadmap data
+        const roadmapData = [
+            {
+                id: 1,
+                title: "JavaScript Fundamentals",
+                description: "Learn essential JavaScript concepts needed for React: ES6+, arrow functions, destructuring, and more.",
+                difficulty: "beginner",
+                completed: true,
+                details: {
+                    overview: "Before diving into React, you need a solid understanding of modern JavaScript features that React heavily relies on.",
+                    topics: [
+                        "Arrow functions and ES6+ syntax",
+                        "Destructuring assignment",
+                        "Template literals",
+                        "Spread and rest operators",
+                        "Array methods (map, filter, reduce)",
+                        "Promises and async/await",
+                        "Modules (import/export)"
+                    ],
+                    resources: [
+                        "MDN JavaScript Guide",
+                        "JavaScript.info Tutorial",
+                        "ES6 for Everyone Course"
+                    ],
+                    youtubeUrl: "https://www.youtube.com/watch?v=DHjqpvDnNGE"
+                }
+            },
+            {
+                id: 2,
+                title: "React Basics & JSX",
+                description: "Understand React fundamentals, JSX syntax, components, props, and the virtual DOM.",
+                difficulty: "beginner",
+                completed: true,
+                details: {
+                    overview: "Learn the core concepts of React, including JSX syntax, components, props, and how React uses a virtual DOM for efficient updates.",
+                    topics: [
+                        "What is React and why use it?",
+                        "JSX syntax and expressions",
+                        "Creating functional components",
+                        "Passing and using props",
+                        "Understanding the virtual DOM",
+                        "React.createElement vs JSX"
+                    ],
+                    resources: [
+                        "Official React Documentation",
+                        "ReactJS.org Tutorial",
+                        "Codecademy React Course"
+                    ],
+                    youtubeUrl: "https://www.youtube.com/watch?v=w7ejDZ8SWv8"
+                }
+            },
+            {
+                id: 3,
+                title: "State & Lifecycle",
+                description: "Master useState hook, component lifecycle, and managing state in functional components.",
+                difficulty: "beginner",
+                completed: false,
+                details: {
+                    overview: "State is at the heart of React applications. Learn how to manage component state and understand component lifecycle methods.",
+                    topics: [
+                        "Understanding state in React",
+                        "useState hook in depth",
+                        "State initialization and updates",
+                        "Component lifecycle (mount, update, unmount)",
+                        "useEffect hook for side effects",
+                        "Conditional rendering based on state"
+                    ],
+                    resources: [
+                        "React State and Lifecycle Documentation",
+                        "Hooks API Reference",
+                        "useEffect Complete Guide"
+                    ],
+                    youtubeUrl: "https://www.youtube.com/watch?v=O6P86uwfdR0"
+                }
+            },
+            {
+                id: 4,
+                title: "Handling Events",
+                description: "Learn how to handle user events in React: clicks, form inputs, and event propagation.",
+                difficulty: "beginner",
+                completed: false,
+                details: {
+                    overview: "React has a synthetic event system that normalizes events across browsers. Learn how to handle user interactions effectively.",
+                    topics: [
+                        "Synthetic events in React",
+                        "Handling form inputs and changes",
+                        "Event pooling and performance",
+                        "Preventing default behavior",
+                        "Event delegation in React",
+                        "Creating custom events"
+                    ],
+                    resources: [
+                        "React Events Documentation",
+                        "Handling Events Guide",
+                        "Forms in React Tutorial"
+                    ],
+                    youtubeUrl: "https://www.youtube.com/watch?v=rg3F7PWq6iU"
+                }
+            },
+            {
+                id: 5,
+                title: "Conditional Rendering",
+                description: "Learn different patterns for conditional rendering: ternary operators, && operator, and early returns.",
+                difficulty: "beginner",
+                completed: false,
+                details: {
+                    overview: "Conditional rendering allows you to show or hide components based on application state. Master the different patterns for clean code.",
+                    topics: [
+                        "Ternary operators for conditional JSX",
+                        "Logical && operator for conditional rendering",
+                        "Early return patterns",
+                        "Switch case components",
+                        "Render props pattern",
+                        "Conditional rendering best practices"
+                    ],
+                    resources: [
+                        "Conditional Rendering Documentation",
+                        "React Patterns Guide",
+                        "Clean Conditional JSX Examples"
+                    ],
+                    youtubeUrl: "https://www.youtube.com/watch?v=7o5FPaVA9m0"
+                }
+            },
+            {
+                id: 6,
+                title: "Lists & Keys",
+                description: "Render lists of data efficiently, understand the importance of keys, and handle dynamic lists.",
+                difficulty: "beginner",
+                completed: false,
+                details: {
+                    overview: "Learn how to render lists of data efficiently in React and understand why keys are essential for performance and correct rendering.",
+                    topics: [
+                        "Rendering arrays with map()",
+                        "Understanding the key prop",
+                        "Choosing good keys",
+                        "Handling list updates efficiently",
+                        "Virtualized lists for performance",
+                        "React Fragments with lists"
+                    ],
+                    resources: [
+                        "Lists and Keys Documentation",
+                        "React Performance Tips",
+                        "React Virtualization Libraries"
+                    ],
+                    youtubeUrl: "https://www.youtube.com/watch?v=0sasRxl35_8"
+                }
+            },
+            {
+                id: 7,
+                title: "Forms in React",
+                description: "Controlled vs uncontrolled components, form validation, and handling complex forms.",
+                difficulty: "intermediate",
+                completed: false,
+                details: {
+                    overview: "Forms are a crucial part of most web applications. Learn how to handle forms effectively in React, including validation and submission.",
+                    topics: [
+                        "Controlled vs uncontrolled components",
+                        "Form validation techniques",
+                        "Handling multiple inputs",
+                        "Form submission and reset",
+                        "Form libraries (Formik, React Hook Form)",
+                        "Complex form patterns"
+                    ],
+                    resources: [
+                        "Forms in React Documentation",
+                        "Formik Library Guide",
+                        "React Hook Form Tutorial"
+                    ],
+                    youtubeUrl: "https://www.youtube.com/watch?v=6FK7gKjQyQs"
+                }
+            },
+            {
+                id: 8,
+                title: "React Hooks Deep Dive",
+                description: "Master all essential hooks: useEffect, useContext, useReducer, useCallback, and useMemo.",
+                difficulty: "intermediate",
+                completed: false,
+                details: {
+                    overview: "Hooks revolutionized React by allowing functional components to use state and lifecycle features. Master all the essential hooks.",
+                    topics: [
+                        "useEffect for side effects",
+                        "useContext for global state",
+                        "useReducer for complex state",
+                        "useCallback and useMemo for optimization",
+                        "Custom hooks creation",
+                        "Rules of hooks and linting"
+                    ],
+                    resources: [
+                        "Hooks API Reference",
+                        "Building Your Own Hooks",
+                        "Hooks FAQ"
+                    ],
+                    youtubeUrl: "https://www.youtube.com/watch?v=TNhaISOUy6Q"
+                }
+            },
+            {
+                id: 9,
+                title: "Context API",
+                description: "Manage global state without prop drilling using React's Context API.",
+                difficulty: "intermediate",
+                completed: false,
+                details: {
+                    overview: "The Context API provides a way to share data across the component tree without having to pass props down manually at every level.",
+                    topics: [
+                        "Creating and providing context",
+                        "Consuming context with useContext",
+                        "Performance considerations",
+                        "Multiple contexts pattern",
+                        "Context vs Redux decision making",
+                        "Best practices for context usage"
+                    ],
+                    resources: [
+                        "Context API Documentation",
+                        "When to Use Context",
+                        "Context Performance Guide"
+                    ],
+                    youtubeUrl: "https://www.youtube.com/watch?v=5LrDIWkK_Bc"
+                }
+            },
+            {
+                id: 10,
+                title: "React Router",
+                description: "Implement client-side routing with React Router for single-page applications.",
+                difficulty: "intermediate",
+                completed: false,
+                details: {
+                    overview: "React Router is the standard routing library for React. Learn how to implement client-side routing for single-page applications.",
+                    topics: [
+                        "Setting up React Router",
+                        "Route configuration",
+                        "Dynamic routing and URL parameters",
+                        "Nested routes",
+                        "Navigation and links",
+                        "Protected routes and authentication"
+                    ],
+                    resources: [
+                        "React Router Documentation",
+                        "React Router Tutorial",
+                        "Advanced Routing Patterns"
+                    ],
+                    youtubeUrl: "https://www.youtube.com/watch?v=Law7wfdg_ls"
+                }
+            },
+            {
+                id: 11,
+                title: "State Management (Redux)",
+                description: "Manage complex application state with Redux: actions, reducers, and the Redux store.",
+                difficulty: "advanced",
+                completed: false,
+                details: {
+                    overview: "For large applications, Redux provides predictable state management. Learn how to structure your application state with Redux.",
+                    topics: [
+                        "Redux principles (store, actions, reducers)",
+                        "Setting up Redux with React",
+                        "Redux Toolkit for simplified code",
+                        "Async actions with Redux Thunk",
+                        "Redux DevTools for debugging",
+                        "Redux best practices"
+                    ],
+                    resources: [
+                        "Redux Documentation",
+                        "Redux Toolkit Guide",
+                        "Redux Style Guide"
+                    ],
+                    youtubeUrl: "https://www.youtube.com/watch?v=9jULHSe41ls"
+                }
+            },
+            {
+                id: 12,
+                title: "Performance Optimization",
+                description: "Learn techniques to optimize React applications: memoization, code splitting, and virtualization.",
+                difficulty: "advanced",
+                completed: false,
+                details: {
+                    overview: "Learn advanced techniques to optimize React application performance, including memoization, code splitting, and virtualization.",
+                    topics: [
+                        "React.memo for component memoization",
+                        "useMemo and useCallback hooks",
+                        "Code splitting with React.lazy",
+                        "Virtualized lists for large datasets",
+                        "Profiling with React DevTools",
+                        "Bundle optimization techniques"
+                    ],
+                    resources: [
+                        "Optimizing Performance Guide",
+                        "React Profiler Documentation",
+                        "Bundle Optimization Tools"
+                    ],
+                    youtubeUrl: "https://www.youtube.com/watch?v=0Uo22QOZCI4"
+                }
+            }
+        ];
+
+        // DOM elements
+        const cardsContainer = document.getElementById('cards-container');
+        const progressFill = document.getElementById('progress-fill');
+        const progressText = document.getElementById('progress-text');
+        const lessonModal = document.getElementById('lesson-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalBody = document.getElementById('modal-body');
+        const closeModalBtn = document.getElementById('close-modal');
+        const closeModalBtn2 = document.getElementById('close-modal-btn');
+        const youtubeLink = document.getElementById('youtube-link');
+        
+        let currentLesson = null;
+        let completedLessons = JSON.parse(localStorage.getItem('completedLessons')) || 
+                               roadmapData.filter(lesson => lesson.completed).map(lesson => lesson.id);
+
+        // Initialize the app
+        function init() {
+            renderCards();
+            updateProgress();
+        }
+
+        // Render all roadmap cards
+        function renderCards() {
+            cardsContainer.innerHTML = '';
+            
+            roadmapData.forEach(lesson => {
+                const isCompleted = completedLessons.includes(lesson.id);
+                const card = document.createElement('div');
+                card.className = `card ${isCompleted ? 'completed' : ''}`;
+                
+                card.innerHTML = `
+                    <div class="card-header">
+                        <div class="card-number">${lesson.id}</div>
+                        <h3 class="card-title">${lesson.title}</h3>
+                        <span class="card-difficulty difficulty-${lesson.difficulty}">
+                            ${lesson.difficulty.charAt(0).toUpperCase() + lesson.difficulty.slice(1)}
+                        </span>
+                    </div>
+                    <div class="card-content">
+                        ${lesson.description}
+                    </div>
+                    <div class="checkbox-container">
+                        <label>
+                            <input type="checkbox" ${isCompleted ? 'checked' : ''} data-id="${lesson.id}">
+                            <span class="custom-checkbox"></span>
+                            <span>Mark as completed</span>
+                        </label>
+                    </div>
+                    <div class="card-actions">
+                        <button class="btn btn-secondary view-details" data-id="${lesson.id}">
+                            <i class="fas fa-info-circle"></i> View Details
+                        </button>
+                        <button class="btn btn-primary watch-video" data-id="${lesson.id}">
+                            <i class="fab fa-youtube"></i> Watch Video
+                        </button>
+                    </div>
+                `;
+                
+                cardsContainer.appendChild(card);
+            });
+            
+            // Add event listeners
+            document.querySelectorAll('.view-details').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const lessonId = parseInt(e.target.closest('.view-details').dataset.id);
+                    showLessonDetails(lessonId);
+                });
+            });
+            
+            document.querySelectorAll('.watch-video').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const lessonId = parseInt(e.target.closest('.watch-video').dataset.id);
+                    openYouTubeVideo(lessonId);
+                });
+            });
+            
+            document.querySelectorAll('.checkbox-container input').forEach(checkbox => {
+                checkbox.addEventListener('change', (e) => {
+                    const lessonId = parseInt(e.target.dataset.id);
+                    toggleLessonCompletion(lessonId, e.target.checked);
+                });
+            });
+        }
+
+        // Toggle lesson completion
+        function toggleLessonCompletion(lessonId, isCompleted) {
+            if (isCompleted) {
+                if (!completedLessons.includes(lessonId)) {
+                    completedLessons.push(lessonId);
+                }
+            } else {
+                completedLessons = completedLessons.filter(id => id !== lessonId);
+            }
+            
+            // Update localStorage
+            localStorage.setItem('completedLessons', JSON.stringify(completedLessons));
+            
+            // Update UI
+            updateProgress();
+            
+            // Update card appearance
+            const card = document.querySelector(`.card:nth-child(${lessonId})`);
+            if (isCompleted) {
+                card.classList.add('completed');
+            } else {
+                card.classList.remove('completed');
+            }
+        }
+
+        // Update progress bar and text
+        function updateProgress() {
+            const totalLessons = roadmapData.length;
+            const completedCount = completedLessons.length;
+            const percentage = (completedCount / totalLessons) * 100;
+            
+            progressFill.style.width = `${percentage}%`;
+            progressText.textContent = `${completedCount}/${totalLessons} Completed`;
+        }
+
+        // Show lesson details in modal
+        function showLessonDetails(lessonId) {
+            const lesson = roadmapData.find(l => l.id === lessonId);
+            currentLesson = lesson;
+            
+            modalTitle.textContent = lesson.title;
+            
+            modalBody.innerHTML = `
+                <h3>Overview</h3>
+                <p>${lesson.details.overview}</p>
+                
+                <h3>Topics Covered</h3>
+                <ul>
+                    ${lesson.details.topics.map(topic => `<li>${topic}</li>`).join('')}
+                </ul>
+                
+                <h3>Learning Resources</h3>
+                <ul>
+                    ${lesson.details.resources.map(resource => `<li>${resource}</li>`).join('')}
+                </ul>
+            `;
+            
+            youtubeLink.href = lesson.details.youtubeUrl;
+            youtubeLink.target = "_blank";
+            
+            lessonModal.style.display = "flex";
+        }
+
+        // Open YouTube video
+        function openYouTubeVideo(lessonId) {
+            const lesson = roadmapData.find(l => l.id === lessonId);
+            window.open(lesson.details.youtubeUrl, '_blank');
+        }
+
+        // Close modal
+        function closeModal() {
+            lessonModal.style.display = "none";
+        }
+
+        // Event listeners for modal
+        closeModalBtn.addEventListener('click', closeModal);
+        closeModalBtn2.addEventListener('click', closeModal);
+        youtubeLink.addEventListener('click', (e) => {
+            if (!currentLesson) e.preventDefault();
+        });
+
+        // Close modal when clicking outside content
+        window.addEventListener('click', (e) => {
+            if (e.target === lessonModal) {
+                closeModal();
+            }
+        });
+
+        // Initialize the app
+        init();
+    </script>
+</body>
+</html>
